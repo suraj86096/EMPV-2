@@ -100,11 +100,3 @@ Evaluation API: `POST /api/evaluations/<booking_id>` with JSON like `{"marks":{"
 
 Local checks completed: Python backend compilation, JavaScript syntax checks, and `pip check`. During the local demo, the monthly HTML report was generated and emailed; a Celery queued report task completed successfully; the student CSV export completed; and Redis cache hits were confirmed for examinations, rubrics and schedules. The export tested so far had only the required header row because that student had no booking history. The monthly task was manually enqueued for the worker test; the first natural Beat run is still pending its scheduled date. Daily reminder delivery has not been verified. See `REPORT.md` for evidence and remaining submission items.
 
-## Submission checklist
-
-- Fill in student name, ID and course in `REPORT.md`.
-- Add the required screenshots and a Drive video link with access enabled for anyone with the link.
-- Review the AI/LLM declaration and make sure you can explain the submitted code.
-- The report must remain within five pages when exported to PDF.
-- Create the single ZIP from the project source; exclude `.venv`, `backend/emp.db`, generated exports and Python cache folders.
-- Also exclude `backend/celerybeat-schedule.*` and any previous submission ZIP from the archive.

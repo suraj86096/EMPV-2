@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+backend/emp.db
+backend/celerybeat-schedule*
+exports/*.csv
+exports/monthly-report-*.html
+EMP-V2-submission.zip

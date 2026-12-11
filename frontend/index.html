@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EMP &middot; Examination Portal</title>
+    <link href="/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/app.css?v=3" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" v-cloak>
+        <top-nav :app="this"></top-nav>
+        <main class="container-fluid px-lg-5 py-4">
+            <auth-panel v-if="!user" :app="this"></auth-panel>
+            <div v-else class="row g-4">
+                <side-nav :app="this"></side-nav>
+                <section class="col-lg-10">
+                    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                        <div>
+                            <div class="eyebrow">{{user.role}} workspace</div>
+                            <h1 class="page-title">{{view}}</h1>
+                            <p class="muted mb-0">A clear view of your examination activity.</p>
+                        </div>
+                        <div class="d-flex gap-2" v-if="canCreate"><button class="btn btn-primary" @click="newRecord">&#65;dd {{createLabel}}</button></div>
+                    </div>
+                    <div v-if="error" class="alert alert-danger py-2">{{error}}</div>
+                    <div v-if="success" class="alert alert-success py-2">{{success}}</div>
+                    <div v-if="view==='Profile'" class="card clean-card p-4 mb-4">
+                        <h5>Update your profile</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label" for="profile-name">Full name</label><input id="profile-name" name="name" autocomplete="name" class="form-control"
+                                    v-model="record.full_name"></div>
+                            <div class="col-md-6"><label class="form-label" for="profile-department">Department</label><input id="profile-department" name="organization" autocomplete="organization" class="form-control" v-model="record.department"></div>
+                        </div><button class="btn btn-primary mt-3 align-self-start" @click="saveProfile">Save
+                            profile</button>
+                    </div>
+                    <div v-if="view==='Assignments'" class="card clean-card p-4 mb-4">
+                        <h5>Assign an examiner</h5>
+                        <div class="row g-3">
+                            <div class="col-md-5"><label class="form-label">Examination</label><select
+                                    class="form-select" v-model="assignment.examination_id">
+                                    <option value="">Select examination</option>
+                                    <option v-for="e in dropdowns.exams" :value="e.id">{{e.exam_name}}</option>
+                                </select></div>
+                            <div class="col-md-5"><label class="form-label">Examiner</label><select class="form-select"
+                                    v-model="assignment.examiner_id">
+                                    <option value="">Select examiner</option>
+                                    <option v-for="e in dropdowns.examiners" :value="e.id">{{e.full_name}}</option>
+                                </select></div>
+                            <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100"
+                                    @click="saveAssignment">Assign</button></div>
+                        </div>
+                    </div>
+                    <div v-if="view==='Reports'" class="row g-3 mb-4">
+                        <div class="col-md-4 col-xl-2" v-for="(value,key) in stats" :key="key">
+                            <div class="stat-card"><span>{{pretty(key)}}</span><strong>{{value}}</strong></div>
+                        </div>
+                    </div>
+                    <overview-panel :app="this"></overview-panel>
+                    <record-editor :app="this"></record-editor>
+                    <evaluation-form :app="this"></evaluation-form>
+                    <data-table :app="this"></data-table>
+                    
+                </section>
+            </div>
+            <div v-if="busy && user" class="loading-bar">
+                <div></div>
+            </div>
+        </main>
+        <footer class="container-fluid px-lg-5 py-3 small text-secondary">EMP &middot; Examination Management Portal <span
+                class="float-end">Local academic demonstration</span></footer>
+        <div v-if="toast" class="toast-message">{{toast}}</div>
+    </div>
+    <script src="/vendor/vue.global.prod.js"></script>
+    <script src="/js/components.js?v=3"></script>
+    <script src="/js/app.js?v=3"></script>
+</body>
+
+</html>
+
+
+
+
+
